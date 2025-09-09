@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Τούρτα για τη Νονουκά 🎂</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      background: #fff0f5;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .cake {
+      position: relative;
+      width: 200px;
+      height: 150px;
+      background: pink;
+      border-radius: 20px;
+      box-shadow: 0 0 10px #ccc;
+      margin-top: 30px;
+    }
+
+    .candle {
+      position: absolute;
+      width: 10px;
+      height: 30px;
+      background: #ffcc00;
+      top: -30px;
+    }
+
+    .candle:nth-child(1) { left: 40px; }
+    .candle:nth-child(2) { left: 90px; }
+    .candle:nth-child(3) { left: 140px; }
+
+    .flame {
+      width: 10px;
+      height: 20px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -20px;
+      left: 0;
+      animation: flicker 0.3s infinite;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+      margin-top: 20px;
+      font-size: 1.2em;
+      padding: 10px 20px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+
+    #prompt {
+      display: none;
+      font-size: 1.2em;
+      color: #ff1493;
+      margin-top: 20px;
+    }
+
+    #message {
+      display: none;
+      font-size: 2em;
+      color: hotpink;
+      margin-top: 30px;
+      animation: dance 1s infinite;
+    }
+
+    @keyframes dance {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(5deg) scale(1.1); }
+      50% { transform: rotate(-5deg) scale(1.1); }
+      75% { transform: rotate(5deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Μουσική -->
+  <audio id="music" src="happy-birthday.mp3" autoplay></audio>
+
+  <!-- Τούρτα -->
+  <div class="cake">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+  </div>
+
+  <!-- Κείμενο οδηγίας -->
+  <h2 id="prompt">Πάτα το κουμπί για να σβήσεις τα κεράκια ✨</h2>
+
+  <!-- Κουμπί -->
+  <button id="blowBtn" onclick="blowCandles()">Σβήσε τα κεράκια</button>
+
+  <!-- Μήνυμα -->
+  <div id="message">Χρόνια Πολλά Νονουκά Μου 🎉</div>
+
+  <script>
+    const music = document.getElementById("music");
+    const blowBtn = document.getElementById("blowBtn");
+    const prompt = document.getElementById("prompt");
+
+    // Όταν τελειώσει η μουσική, εμφανίζονται κουμπί και οδηγία
+    music.addEventListener("ended", () => {
+      blowBtn.style.display = "inline-block";
+      prompt.style.display = "block";
+    });
+
+    function blowCandles() {
+      document.querySelectorAll('.flame').forEach(f => f.style.display = 'none');
+
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+
+      setTimeout(() => {
+        document.getElementById("message").style.display = "block";
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
